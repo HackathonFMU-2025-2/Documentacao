@@ -1,0 +1,40 @@
+Caso de Uso: Logout (Sair do App)
+1. Identificação
+Caso de uso: Logout / Sair do App
+ID: CU-04
+Ator principal: Usuário (Cliente do banco)
+Sistema: Aiia Bank Web/Mobile
+
+2. Objetivo
+Permitir que o usuário encerre sua sessão no aplicativo de forma segura, garantindo que ninguém mais possa acessar seus dados sem login.
+
+3. Pré-condições
+O usuário deve estar logado no sistema.
+O sistema deve possuir uma sessão ativa para o usuário (UserLogin / $_SESSION).
+
+4. Fluxo Principal (Caminho Feliz)
+O usuário acessa o menu lateral ou bottom nav.
+O usuário clica na opção “Sair do App” (deslogar.php).
+O sistema encerra a sessão do usuário:
+Remove todas as variáveis de sessão ($_SESSION).
+Finaliza sessão no servidor (session_destroy()).
+O sistema redireciona o usuário para a página de login (login.php).
+O usuário visualiza a tela de login, podendo entrar novamente com suas credenciais.
+
+5. Fluxos Alternativos
+
+5a. Sessão já expirada:
+Se a sessão já tiver expirado, o sistema redireciona diretamente para a tela de login, sem erro.
+
+5b. Erro no encerramento de sessão:
+Caso ocorra falha no session_destroy() ou limpeza das variáveis, o sistema tenta forçar logout e exibe mensagem: “Não foi possível encerrar a sessão. Tente novamente.”
+
+6. Pós-condições
+O usuário não está mais logado no sistema.
+Qualquer tentativa de acessar páginas protegidas redirecionará para a tela de login.
+Sessões anteriores no servidor são encerradas.
+
+7. Observações
+Logout é acionado em todas as páginas pelo link de sidebar ou bottom nav.
+Garante segurança, impedindo acesso não autorizado a dados sensíveis.
+O sistema pode registrar a última atividade ou logout na tabela UserLogin para auditoria.

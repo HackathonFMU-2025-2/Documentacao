@@ -1,0 +1,49 @@
+1. Identificação
+Caso de uso: Simular Empréstimo
+ID: CU-02
+Ator principal: Usuário (Cliente do banco)
+Sistema: Aiia Bank Web/Mobile
+
+2. Objetivo
+Permitir que o usuário simule a contratação de um empréstimo, escolhendo valor e número de parcelas, para visualizar o valor aproximado das parcelas antes de contratar.
+
+3. Pré-condições
+O usuário deve estar cadastrado no sistema.
+O usuário deve estar logado no aplicativo.
+O usuário deve possuir uma conta ativa no sistema (Accounts) para receber o valor do empréstimo.
+
+4. Fluxo Principal (Caminho Feliz)
+O usuário faz login no aplicativo com CPF/CNPJ e senha.
+O sistema abre o dashboard (home.php) mostrando saldo e ações rápidas.
+O usuário acessa o menu “Empréstimos” na sidebar ou navegação inferior.
+O sistema exibe a página de empréstimos (emprestimos.php) com:
+Valor disponível para empréstimo (hardcoded ou calculado pelo sistema)
+Slider para selecionar valor do empréstimo (loanSlider)
+Slider para selecionar número de parcelas (monthSlider)
+Exibição dinâmica do valor da parcela (installmentValue)
+O usuário ajusta sliders para escolher valor e número de parcelas desejadas.
+O sistema calcula automaticamente o valor da parcela, aplicando juros simulados.
+O usuário visualiza o resumo da simulação.
+O usuário pode clicar em “Simular Contratação” para confirmar interesse (opcional, nesta fase apenas simulação).
+
+5. Fluxos Alternativos
+
+5a. Valor solicitado fora do limite:
+Usuário tenta colocar valor menor que o mínimo ou maior que o máximo permitido.
+Sistema ajusta automaticamente para o valor mínimo ou máximo e exibe mensagem de alerta.
+
+5b. Número de parcelas fora do permitido:
+Usuário seleciona parcelas fora do intervalo permitido (1 a 48).
+Sistema ajusta automaticamente ou exibe aviso.
+
+5c. Falha na conexão ou carregamento da página:
+Sistema exibe mensagem de erro: “Não foi possível carregar os dados do empréstimo”.
+
+6. Pós-condições
+O usuário tem uma simulação visual de empréstimo com valor total e parcelas mensais.
+Nenhuma alteração é feita na conta do usuário ou no banco de dados nesta fase (simulação).
+
+7. Observações
+Atualmente, o cálculo de parcela é feito no frontend com juros fixos (simulação 1,5x do valor total).
+Futuramente, o cálculo poderá ser feito no backend com regras reais de juros e verificação de limites de crédito do usuário.
+O botão “Simular Contratação” pode evoluir para criar um registro de pré-empréstimo no banco de dados e gerar transação futura.

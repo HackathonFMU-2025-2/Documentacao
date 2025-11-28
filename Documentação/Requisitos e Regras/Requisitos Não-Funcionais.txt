@@ -1,0 +1,23 @@
+Requisitos Não-Funcionais:
+
+Segurança
+Senhas devem ser armazenadas de forma criptografada.
+Sessões expiram após período de inatividade.
+Operações sensíveis (Pix, transferências, empréstimos, seguros) só podem ser feitas por usuários logados.
+
+Performance
+Consultas de saldo e extrato devem retornar em menos de 2 segundos.
+Página de Pix e de múltiplas contas deve carregar rapidamente mesmo com muitas chaves e favoritos.
+
+Usabilidade
+Aplicativo responsivo em desktop e mobile.
+Interface clara, com feedback visual para erros e confirmações.
+Usuário deve selecionar facilmente qual conta usar para transações, empréstimos ou seguros.
+
+Confiabilidade
+Todas as transações devem ser persistidas no banco sem perda de informação.
+Operações devem garantir consistência entre saldo e histórico da conta.
+
+Manutenibilidade
+Código modular e reutilizável (PHP, JS, CSS).
+Banco estruturado para futuras expansões (novos tipos de transações, múltiplos produtos por conta).

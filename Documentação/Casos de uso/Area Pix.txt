@@ -1,0 +1,53 @@
+Caso de Uso: Área Pix
+1. Identificação
+Caso de uso: Área Pix
+ID: CU-05
+Ator principal: Usuário (Cliente do banco)
+Sistema: Aiia Bank Web/Mobile
+
+2. Objetivo
+Permitir que o usuário acesse a funcionalidade Pix, podendo realizar transferências, consultar chaves cadastradas, ler QR Codes, utilizar Copia e Cola, e visualizar transações favoritas recentes.
+
+3. Pré-condições
+O usuário deve estar cadastrado no sistema.
+O usuário deve estar logado no aplicativo.
+O usuário deve possuir uma conta ativa (Accounts).
+O usuário deve ter chaves Pix cadastradas para envio ou recebimento.
+
+4. Fluxo Principal (Caminho Feliz)
+O usuário faz login no aplicativo.
+O sistema exibe o dashboard (home.php).
+O usuário acessa o menu “Área Pix” na sidebar ou bottom nav.
+O sistema abre a página Pix (pix.php) mostrando:
+Botões para diferentes funcionalidades:
+Transferir (redireciona para Transferir.php)
+Copia e Cola
+Ler QR Code
+Minhas Chaves (redireciona para keys.php)
+Devolução
+Ajuda
+Lista de favoritos recentes com nomes e chaves Pix.
+O usuário seleciona a funcionalidade desejada, por exemplo:
+Clicar em Transferir → redireciona para formulário de transferência
+Clicar em Minhas Chaves → abre página com todas as chaves cadastradas
+O sistema executa a ação escolhida e retorna feedback visual (ex: formulário carregado, lista de chaves, QR Code lido).
+
+5. Fluxos Alternativos
+
+5a. Nenhuma chave cadastrada:
+Sistema exibe mensagem: “Nenhuma chave Pix cadastrada” e sugere cadastrar uma nova chave.
+
+5b. Erro de carregamento de QR Code ou Copia e Cola:
+Sistema exibe mensagem de erro: “Não foi possível ler o QR Code / Copiar dados”
+
+5c. Favoritos recentes vazios:
+Sistema exibe mensagem: “Nenhum favorito recente encontrado”
+
+6. Pós-condições
+O usuário consegue acessar todas as funcionalidades do Pix disponíveis.
+Nenhuma transação é realizada até que o usuário confirme uma ação (ex: enviar Pix, leitura de QR Code).
+
+7. Observações
+Os botões Pix podem redirecionar para outras páginas ou disparar scripts de frontend para leitura de QR Codes.
+A lista de favoritos recentes ajuda o usuário a repetir transações rapidamente.
+Futuramente, o sistema pode registrar logs de acesso ao Pix na tabela Transactions para auditoria.

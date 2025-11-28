@@ -1,0 +1,51 @@
+Caso de Uso: Visualizar Extrato
+1. Identificação
+Caso de uso: Visualizar Extrato
+ID: CU-01
+Ator principal: Usuário (Cliente do banco)
+Sistema: Aiia Bank Web/Mobile
+
+2. Objetivo
+Permitir que o usuário consulte o histórico de transações financeiras de sua(s) conta(s), visualizando entradas e saídas de valores, de forma organizada e filtrável.
+
+3. Pré-condições
+O usuário deve estar cadastrado no sistema.
+O usuário deve estar logado no aplicativo.
+O usuário deve possuir pelo menos uma conta ativa no sistema (Accounts).
+
+4. Fluxo Principal (Caminho Feliz)
+O usuário faz login no aplicativo com CPF/CNPJ e senha.
+O sistema valida as credenciais (UserData + UserLogin).
+O sistema abre o dashboard (home.php) mostrando saldo e ações rápidas.
+O usuário clica no menu “Extrato” na sidebar ou na navegação inferior.
+O sistema exibe a página de Extrato (extrato.php) com:
+Lista de transações do usuário (Transactions)
+Valores positivos/negativos formatados
+Datas das transações
+Gráficos de despesas e receitas (via Chart.js)
+O usuário pode filtrar ou buscar transações específicas usando a barra de pesquisa.
+O usuário visualiza as informações desejadas.
+
+5. Fluxos Alternativos
+
+5a. Login inválido:
+Usuário insere CPF/CNPJ ou senha incorretos.
+Sistema exibe mensagem de erro.
+Usuário pode tentar novamente.
+
+5b. Nenhuma transação disponível:
+Se Transactions estiver vazia para a conta do usuário:
+Sistema exibe mensagem: “Nenhuma transação encontrada”.
+
+5c. Filtro não retorna resultados:
+Usuário busca por termo que não existe nas transações.
+Sistema exibe mensagem: “Nenhum lançamento encontrado”.
+
+6. Pós-condições
+O usuário visualizou com sucesso o histórico de transações de sua(s) conta(s).
+Nenhuma alteração é feita nos dados do banco de dados.
+
+7. Observações
+Cada transação exibida no extrato está ligada a uma Account específica do usuário.
+Valores podem ser entrada (DEPÓSITO/PIX_IN/TRANSFER_IN) ou saída (PIX_OUT/TRANSFER_OUT/FEE).
+A interface inclui gráficos de resumo, mas a base de dados real é usada para alimentar a lista de transações.

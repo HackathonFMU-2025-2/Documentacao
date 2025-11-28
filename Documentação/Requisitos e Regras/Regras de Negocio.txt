@@ -1,0 +1,47 @@
+Regras de Negócio:
+
+Cadastro e autenticação
+Cada usuário deve possuir um email único (UserData.Email).
+O documento (CPF/CNPJ) deve ser único por usuário (UserData.Document).
+A senha deve ser armazenada como hash seguro (PasswordHash).
+Usuário só pode acessar funcionalidades com sessão ativa.
+
+Contas e saldo
+Cada usuário pode ter uma ou mais contas (Accounts).
+Cada conta possui um saldo independente.
+Todas as transações devem ser registradas em Transactions vinculadas à conta correta (AccountId).
+Saldo de cada conta não pode ficar negativo.
+
+Transações
+Tipos válidos de transações: DEPOSIT, PIX_IN, PIX_OUT, TRANSFER_IN, TRANSFER_OUT, FEE.
+Taxas (FEE) podem ser aplicadas automaticamente em Pix ou transferências, conforme regra do banco.
+Valores devem ser positivos e registrados em decimal com 2 casas.
+Pix só pode ser feito para chaves cadastradas (keyspix).
+Transferências internas podem gerar TRANSFER_OUT e TRANSFER_IN correspondentes.
+Cada transação deve estar associada a uma conta específica do usuário.
+
+Pix
+Usuário pode registrar múltiplas chaves Pix (keyspix), sendo Value única.
+Funções disponíveis: Transferir, Copia e Cola, Ler QR Code, Consultar Minhas Chaves, Devolução.
+Transações Pix só são confirmadas se houver saldo suficiente na conta de origem.
+
+Empréstimos
+Valor do empréstimo deve estar dentro do limite definido para cada usuário.
+Parcelas são calculadas com juros fixos (simulação de frontend: 5% ao mês).
+Empréstimos só podem ser contratados por usuários logados.
+Empréstimos podem ser vinculados a uma conta específica do usuário para débito das parcelas.
+
+Seguros
+Seguros disponíveis: Seguro de Vida, Seguro Celular, Cartão Protegido.
+Valor do seguro é debitado mensalmente da conta escolhida pelo usuário.
+Contratação só é possível com saldo suficiente para primeira cobrança.
+
+Ajustes e personalização
+Usuário pode alternar tema claro/escuro.
+Usuário pode ativar/desativar notificações e biometria.
+Alterações são persistidas para o usuário logado.
+
+Segurança
+Todas as sessões são encerradas ao fazer logout.
+Operações críticas (Pix, transferência, empréstimo, contratação de seguro) devem ser autorizadas apenas para usuários logados.
+Senhas não podem ser armazenadas em texto puro.

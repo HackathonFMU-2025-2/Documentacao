@@ -1,0 +1,49 @@
+Caso de Uso: Contratar Seguro
+1. Identificação
+Caso de uso: Contratar Seguro
+ID: CU-06
+Ator principal: Usuário (Cliente do banco)
+Sistema: Aiia Bank Web/Mobile
+
+2. Objetivo
+Permitir que o usuário visualize os seguros disponíveis e contrate um plano de proteção (vida, celular ou cartão) diretamente pelo aplicativo.
+
+3. Pré-condições
+O usuário deve estar cadastrado e logado no sistema.
+O usuário deve possuir uma conta ativa (Accounts) para pagamentos de seguros.
+
+4. Fluxo Principal (Caminho Feliz)
+O usuário faz login no aplicativo.
+O sistema exibe o dashboard (home.php).
+O usuário acessa o menu “Seguros” na sidebar ou bottom nav.
+O sistema abre a página Seguros (seguros.php) exibindo:
+Lista de proteções disponíveis com descrição e valor mensal:
+Seguro de Vida
+Seguro Celular
+Cartão Protegido
+Botão “Contratar” para cada seguro.
+O usuário clica em “Contratar” no seguro desejado.
+O sistema pode solicitar confirmação ou detalhamento do seguro (opcional: resumo, cobertura, valor total).
+O sistema registra a contratação do seguro no banco de dados (tabela futura de seguros ou subscrição).
+O sistema confirma a contratação e informa o valor mensal a ser debitado da conta do usuário.
+
+5. Fluxos Alternativos
+
+5a. Saldo insuficiente:
+Se o usuário não tiver saldo suficiente para o pagamento inicial, o sistema exibe mensagem: “Saldo insuficiente para contratar o seguro”.
+
+5b. Erro de conexão ou banco de dados:
+Caso a contratação não possa ser registrada, exibir mensagem: “Não foi possível processar a contratação. Tente novamente mais tarde.”
+
+5c. Cancelamento pelo usuário:
+Usuário pode cancelar a contratação antes da confirmação final; sistema não realiza nenhum débito.
+
+6. Pós-condições
+O seguro é contratado com sucesso ou a operação é cancelada.
+Se contratado, o sistema pode gerar débitos recorrentes na conta do usuário.
+Usuário pode visualizar seus seguros contratados em futuras versões do app.
+
+7. Observações
+Cada botão “Contratar” atualmente é apenas visual, mas pode ser conectado a uma tabela de seguros no backend.
+O sistema pode enviar notificações sobre cobranças futuras ou alterações de cobertura.
+Futuramente, será possível cancelar ou alterar seguros pelo mesmo módulo.

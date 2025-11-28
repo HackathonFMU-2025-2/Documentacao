@@ -1,0 +1,25 @@
+-- Introdução --
+- Saudações
+- Apresentação grupo
+"Boa noite colegas, administração e convidados. Somos o grupo 5 essa é nossa resposta ao desafio do hackathon"
+
+-- Slide 1 - Problema Hackathon --
+"Hoje, controlar sua vida financeira exige abrir 5 ou 6 apps diferentes. Extratos pouco claros, ausência de insights e serviços fragmentados fazem com que o usuário não entenda para onde o dinheiro vai. Nosso hackathon foca justamente nessa dor: falta um hub financeiro simples, unificado e inteligente"
+
+-- Slide 2 - Solução --
+"Nossa solução é um hub financeiro que reúne tudo o que o usuário precisa em um só lugar. Controle em tempo real, extrato simples, pagamentos instantâneos e serviços financeiros, tudo integrado e apresentado de forma clara"
+
+-- Slide 3 - Demonstração --
+"Aqui está a experiência do usuário: logo depois de fazer login ele tem acesso a diversos serviços. No extrato, cada gasto é categorizado e exibido em forma de gráfico, permitindo entendimento rápido e fácil; PIX e pagamentos ficam a um toque e serviços como seguros e empréstimos a outro"
+
+-- Slide 4 - Tecnologias --
+"Para a criação dessa aplicação Usamos um banco de dados relacional (com DER disponível no repositório), HTML/CSS/JS com PHP no front e PHP no back-end.
+Optamos por essa stack por ser leve, rápida de desenvolver, confiável e já termos algum nível de experiencia com ela - ideal para um hackathon de 24 horas. Naturalmente houve o uso de IA em todas as partes do projeto"
+
+-- Slide 5 - QRcodes --
+"Para finalizar deixamos esse QRcode para o repositório do projeto e documentação"
+
+-- Encerramento --
+- Agradecimentos
+- Despedida
+"Obrigado pela atenção, desejamos uma boa noite e bom descanso ao final do evento a todos"

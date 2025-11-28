@@ -1,0 +1,39 @@
+Caso de Uso: Alterar Tema (Claro/Escuro)
+1. Identificação
+Caso de uso: Alterar Tema (Claro/Escuro)
+ID: CU-03
+Ator principal: Usuário (Cliente do banco)
+Sistema: Aiia Bank Web/Mobile
+
+2. Objetivo
+Permitir que o usuário altere a aparência do aplicativo entre tema claro e escuro, proporcionando melhor experiência visual de acordo com sua preferência.
+
+3. Pré-condições
+O usuário deve estar cadastrado no sistema.
+O usuário deve estar logado no aplicativo.
+
+4. Fluxo Principal (Caminho Feliz)
+O usuário faz login no aplicativo.
+O sistema exibe o dashboard ou qualquer página do app.
+O usuário acessa o menu “Ajustes” na sidebar ou na navegação inferior.
+O sistema exibe a página de Ajustes (ajustes.php) com opção de tema.
+O usuário ativa/desativa o toggle “Tema Escuro”.
+O sistema aplica imediatamente o tema escolhido (claro ou escuro) em toda a interface do app.
+O usuário visualiza a interface com o tema atualizado.
+
+5. Fluxos Alternativos
+
+5a. Falha na aplicação do tema:
+Se houver erro no carregamento do CSS ou do script, o sistema mantém o tema atual e exibe mensagem: “Não foi possível alterar o tema”.
+
+5b. Persistência futura:
+Caso o sistema esteja configurado para salvar preferências no banco (UserData ou tabela de configurações), o tema será mantido em sessões futuras.
+
+6. Pós-condições
+A interface do aplicativo passa a exibir o tema selecionado pelo usuário.
+A alteração é imediata e não afeta dados do usuário no banco (exceto se houver persistência).
+
+7. Observações
+No frontend, a alteração é feita via toggle switch e manipulação de classes CSS (body ou root).
+Pode ser estendido para armazenar preferência do usuário no banco de dados, garantindo consistência entre dispositivos.
+O tema é aplicado em todas as páginas, incluindo sidebar, dashboard, extrato e ajustes.

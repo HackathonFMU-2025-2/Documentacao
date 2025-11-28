@@ -1,0 +1,42 @@
+Requisitos Funcionais:
+
+Login e logout
+O sistema deve permitir login e logout de usuários com email/CPF/CNPJ e senha.
+Sessões devem ser validadas para permitir acesso apenas a usuários logados.
+
+Gerenciamento de contas
+O usuário pode possuir uma ou mais contas.
+Deve ser possível visualizar o saldo de cada conta individualmente.
+Cada conta deve listar suas próprias transações.
+O usuário deve poder selecionar a conta ativa para realizar transações ou contratar produtos.
+
+Transações financeiras
+O sistema deve permitir depósitos, Pix, transferências internas.
+Cada transação deve estar vinculada à conta específica escolhida pelo usuário.
+Taxas (FEE) devem ser aplicadas conforme regras do banco.
+O sistema deve validar saldo suficiente antes de efetuar transações.
+
+Pix
+O usuário pode registrar e consultar múltiplas chaves Pix.
+Transações Pix podem ser realizadas apenas de uma conta selecionada pelo usuário.
+Funções disponíveis: Transferir, Copia e Cola, Ler QR Code, Consultar Minhas Chaves, Devolução.
+
+Empréstimos
+O usuário pode simular e contratar empréstimos.
+O valor das parcelas deve ser calculado automaticamente com juros pré-definidos.
+O usuário deve escolher a conta onde será debitada a parcela.
+Empréstimos só podem ser contratados por usuários logados.
+
+Seguros
+O usuário pode visualizar e contratar seguros disponíveis.
+O valor do seguro será debitado da conta escolhida pelo usuário.
+Contratação só é possível se a conta tiver saldo suficiente.
+
+Ajustes e personalização
+O usuário pode alterar tema claro/escuro.
+Pode ativar/desativar notificações e biometria.
+Todas as alterações são salvas para o usuário logado.
+
+Consultas e relatórios
+O sistema deve permitir consultar extrato completo de cada conta.
+Histórico de transações deve estar disponível por conta e por tipo de transação.
